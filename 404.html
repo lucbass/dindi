@@ -36,14 +36,23 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08090B" />
     <meta name="color-scheme" content="light dark" />
     <style>html, body { background: #F4F5F6; } @media (prefers-color-scheme: dark) { html, body { background: #08090B; } }</style>
+    <link rel="preload" as="font" type="font/ttf" crossorigin href="/dindi/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf" />
+    <style>
+      /* Schermata d'avvio: il logo, nello stesso punto in cui lo disegna l'app mentre apre i dati. Sfuma quando l'app è pronta. */
+      #dindi-splash { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; background: #F4F5F6; color: #111214; transition: opacity 360ms cubic-bezier(0.32, 0.72, 0, 1); }
+      #dindi-splash svg { animation: dindi-splash-in 420ms ease-out both; }
+      @keyframes dindi-splash-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+      @media (prefers-color-scheme: dark) { #dindi-splash { background: #08090B; color: #F6F7F8; } }
+    </style>
+    <script>setTimeout(() => { const s = document.getElementById('dindi-splash'); if (s) s.remove(); }, 6000);</script>
     <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/dindi/sw.js', { scope: '/dindi/' }).catch(() => {}));</script>
   </head>
 
-  <body>
+  <body><div id="dindi-splash"><svg aria-label="Dindi" width="54" height="19" viewBox="-1 -7 317 110"><g fill="none" stroke="currentColor" stroke-width="17.5"><path d="M8.75 8.75H34C60 8.75 75 25 75 50S60 91.25 34 91.25H8.75Z"/><path d="M105 26V100M137.5 26V100M137.5 62C137.5 43 147 32.5 162 32.5S185.5 42 185.5 60V100M269.5 -3V100M303.5 26V100"/><path d="M269.5 63C269.5 82 259 93 243 93S216 82 216 63S227 32.5 243 32.5S269.5 44 269.5 63Z"/></g><circle cx="105" cy="4.5" r="10.3" fill="currentColor"/><circle cx="303.5" cy="4.5" r="10.3" fill="currentColor"/></svg></div>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/dindi/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/dindi/_expo/static/js/web/__common-e990214422c96cb426f1f0c90381b743.js" defer></script><script src="/dindi/_expo/static/js/web/entry-703d40ae72c06697823aabb2b567fd3f.js" defer></script>
+  <script src="/dindi/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/dindi/_expo/static/js/web/__common-15941fcf06e381f950cb8b5fd955e8e9.js" defer></script><script src="/dindi/_expo/static/js/web/entry-a51734b529c4ddaafa8a5276ea8caee0.js" defer></script>
 </body>
 </html>
